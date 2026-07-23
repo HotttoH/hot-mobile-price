@@ -111,6 +111,64 @@ header{background:var(--panel);border-bottom:1px solid var(--border);padding:14p
 .ei{font-size:40px;margin-bottom:12px}
 .et{font-size:15px;font-weight:600;margin-bottom:6px}
 .es{font-size:12px}
+
+/* ── เปิดใบงานซ่อม ── */
+.ticket-cta{width:100%;background:var(--orange);border:none;border-radius:8px;padding:13px;color:#fff;font-family:'IBM Plex Sans Thai',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.ticket-cta:active{opacity:.85}
+
+.t-field{margin-bottom:14px}
+.t-label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--muted2);text-transform:uppercase;margin-bottom:6px;display:block}
+.t-input,.t-textarea{width:100%;background:var(--black);border:1px solid var(--border2);border-radius:8px;padding:11px 13px;color:var(--text);font-family:'IBM Plex Sans Thai',sans-serif;font-size:14px;outline:none}
+.t-input:focus,.t-textarea:focus{border-color:var(--orange)}
+.t-textarea{resize:none;height:60px}
+.t-hist{font-size:11px;color:var(--blue);margin-top:6px;display:none}
+.t-hist.show{display:block}
+
+.t-pkg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.t-pkg{background:var(--black);border:1px solid var(--border2);border-radius:8px;padding:11px 6px;text-align:center;cursor:pointer}
+.t-pkg.on{border-color:var(--orange);background:var(--orange-glow)}
+.t-pkg-n{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted2);text-transform:uppercase;margin-bottom:4px}
+.t-pkg-p{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600}
+.t-pkg-w{font-size:9px;color:var(--muted);margin-top:2px}
+
+.t-sum{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:16px}
+.t-srow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted2);margin-bottom:6px}
+.t-srow:last-child{margin-bottom:0;padding-top:8px;border-top:1px solid var(--border);font-size:14px;font-weight:700;color:var(--green)}
+.t-srow b{font-family:'IBM Plex Mono',monospace;color:var(--text)}
+.t-note{font-size:10px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+.t-btns{display:flex;gap:8px}
+.t-btn{flex:1;border:none;border-radius:8px;padding:13px;font-family:'IBM Plex Sans Thai',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+.t-btn.cancel{background:var(--panel2);color:var(--muted2);border:1px solid var(--border2)}
+.t-btn.save{background:var(--orange);color:#fff}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#08120a;font-family:'IBM Plex Sans Thai',sans-serif;font-size:13px;font-weight:600;padding:11px 18px;border-radius:8px;z-index:100;display:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.show{display:block}
+
+/* ── ใบเสร็จ (สำหรับพิมพ์เท่านั้น) ── */
+#receiptPrint{display:none}
+@media print{
+  body *{visibility:hidden}
+  #receiptPrint,#receiptPrint *{visibility:visible}
+  #receiptPrint{display:block;position:absolute;top:0;left:0;width:100%;background:#fff;color:#000}
+  .rc-block{padding:16px 18px;font-family:'IBM Plex Sans Thai',sans-serif}
+  .rc-center{text-align:center}
+  .rc-shop{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:16px}
+  .rc-sub{font-size:10px;color:#555;margin-top:2px}
+  .rc-label{display:inline-block;margin-top:8px;font-size:10px;font-weight:700;border:1px solid #000;border-radius:12px;padding:2px 10px}
+  .rc-hr{border:none;border-top:1px dashed #999;margin:12px 0}
+  .rc-tid{display:flex;justify-content:space-between;background:#f2f2f2;border-radius:6px;padding:8px 10px;margin-bottom:10px;font-family:'IBM Plex Mono',monospace;font-size:12px}
+  .rc-row{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:5px}
+  .rc-row .k{color:#555}
+  .rc-row .v{font-family:'IBM Plex Mono',monospace;font-weight:600}
+  .rc-tot{background:#f2f2f2;border-radius:6px;padding:10px 12px;margin-top:6px}
+  .rc-tot .big{font-size:14px;font-weight:700;border-top:1px solid #ccc;padding-top:6px;margin-top:4px}
+  .rc-terms h4{font-size:10.5px;margin:0 0 6px}
+  .rc-terms ol{margin:0;padding-left:16px}
+  .rc-terms li{font-size:9.5px;line-height:1.5;margin-bottom:2px}
+  .rc-tear{text-align:center;font-size:10px;color:#777;border-top:2px dashed #999;border-bottom:2px dashed #999;padding:6px 0;margin:10px 0}
+  .rc-note{text-align:center;font-size:9.5px;color:#777;padding-top:10px}
+}
 </style>
 </head>
 <body>
@@ -191,8 +249,62 @@ header{background:var(--panel);border-bottom:1px solid var(--border);padding:14p
       <div class="pm-row"><span class="pm-label">กำไรค่าแรง</span><span class="pm-value" style="color:var(--yellow)" id="pp-ml"></span></div>
       <div class="pm-row"><span class="pm-label">Supplier</span><span class="pm-value" id="pp-sup"></span></div>
     </div>
+    <button class="ticket-cta" onclick="openTicketForm()">🧾 เปิดใบงานซ่อม</button>
   </div>
 </div>
+
+<!-- ═══ เปิดใบงานซ่อม ═══ -->
+<div class="overlay" id="tOv">
+  <div class="popup">
+    <button class="popup-close" onclick="closeTicketForm()">✕</button>
+    <div class="popup-brand">เปิดใบงานซ่อม</div>
+    <div class="popup-model" id="t-model"></div>
+    <div class="popup-type" id="t-type"></div>
+
+    <div class="t-sum" style="margin-bottom:14px">
+      <div class="t-srow"><span>เลขที่ใบงาน</span><b id="t-num" style="color:var(--orange)"></b></div>
+    </div>
+
+    <div class="t-field">
+      <label class="t-label">ชื่อลูกค้า</label>
+      <input class="t-input" id="t-name" placeholder="เช่น คุณสมชาย">
+    </div>
+    <div class="t-field">
+      <label class="t-label">เบอร์โทร</label>
+      <input class="t-input" id="t-phone" placeholder="08X-XXX-XXXX" oninput="lookupHistory()">
+      <div class="t-hist" id="t-hist"></div>
+    </div>
+    <div class="t-field">
+      <label class="t-label">อาการที่แจ้งซ่อม</label>
+      <textarea class="t-textarea" id="t-symptom" placeholder="เช่น จอแตก เปิดไม่ติด"></textarea>
+    </div>
+
+    <div class="t-field">
+      <label class="t-label">เลือกแพ็กเกจ</label>
+      <div class="t-pkg-row" id="t-pkg-row"></div>
+    </div>
+
+    <div class="t-field">
+      <label class="t-label">ยอดชำระ (แก้ไขได้ก่อนออกบิลเท่านั้น)</label>
+      <input class="t-input" id="t-price" type="number" oninput="renderTicketSummary()">
+    </div>
+
+    <div class="t-sum">
+      <div class="t-srow"><span>ต้นทุนอะไหล่</span><b id="t-cost"></b></div>
+      <div class="t-srow"><span>กำไรสุทธิ</span><b id="t-profit"></b></div>
+      <div class="t-srow"><span>ยอดชำระลูกค้า</span><b id="t-total"></b></div>
+    </div>
+    <div class="t-note">หลังกด "บันทึก + พิมพ์ใบเสร็จ" ราคาจะถูกล็อก แก้ไขย้อนหลังไม่ได้</div>
+
+    <div class="t-btns" style="margin-top:14px">
+      <button class="t-btn cancel" onclick="closeTicketForm()">ยกเลิก</button>
+      <button class="t-btn save" onclick="saveAndPrintTicket()">บันทึก + พิมพ์ใบเสร็จ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="receiptPrint"></div>
 
 <script>
 const URL_L = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTTu5aYpFTkuWAhfa48QpfzSusnHn_QZqS8muySqNCFw2srGnoJEooJKRx1ByK5KrLdZRYkHqX7rdsn/pub?gid=180416014&single=true&output=csv';
@@ -385,6 +497,7 @@ function setF(val, el) {
 function openPopup(i) {
   const it = (window._shown||ALL)[i];
   if (!it) return;
+  window._popupIdx = i;
   document.getElementById('pp-brand').textContent = it.brand + ' · ' + it.supplier;
   document.getElementById('pp-model').textContent = it.model;
   document.getElementById('pp-type').textContent = [it.type, it.detail].filter(Boolean).join(' · ');
@@ -405,6 +518,191 @@ function closePopup(e) {
 
 document.getElementById('si').addEventListener('input', doSearch);
 document.getElementById('si').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
+
+/* ═══════════ เปิดใบงานซ่อม / ใบเสร็จ ═══════════ */
+
+const WARRANTY_TERMS = [
+  'เครื่องตกพื้นมีรอย ถือว่าหมดประกัน',
+  'โดนน้ำ/มีความชื้น ถือว่าหมดประกัน',
+  'จอรับประกัน 30 วัน (สีเพี้ยน/ทัชไม่ได้ เปลี่ยนให้ แต่ต้องไม่มีรอยตกกระแทกมาก่อน)',
+  'แบต/สายแพร/หูฟัง/สายชาร์จ/อแดปเตอร์ รับประกัน 30 วัน',
+  'ส่งซ่อม/เคลม กรุณาปลด Apple ID หรือแจ้งรหัสหน้าจอมาด้วยทุกครั้ง',
+  'ระยะเวลาซ่อม/เคลม ประมาณ 7–15 วัน (หรือเร็วกว่านั้น)',
+  'รับเครื่องคืน กรุณาตรวจเช็คให้เรียบร้อยก่อนออกจากร้าน',
+  'ก่อนเริ่มซ่อม ร้านจะตรวจสภาพเครื่องร่วมกับลูกค้า หากพบความเสียหายเดิมนอกเหนือจากอาการที่แจ้ง จะแจ้งให้ทราบก่อนดำเนินการทุกครั้ง'
+];
+
+let tItem = null, tPkgIdx = 0, tLocked = false, tNum = '';
+
+function getTickets() {
+  try { return JSON.parse(localStorage.getItem('hotmobile_tickets') || '[]'); }
+  catch(e) { return []; }
+}
+function saveTickets(list) {
+  localStorage.setItem('hotmobile_tickets', JSON.stringify(list));
+}
+function nextTicketNum() {
+  const year = new Date().getFullYear();
+  let seq = parseInt(localStorage.getItem('hotmobile_seq_'+year) || '0', 10) + 1;
+  localStorage.setItem('hotmobile_seq_'+year, String(seq));
+  return `REP-${year}-${String(seq).padStart(4,'0')}`;
+}
+
+function openTicketForm() {
+  const it = (window._shown||ALL)[window._popupIdx];
+  if (!it) return;
+  tItem = it;
+  tPkgIdx = 0;
+  tLocked = false;
+  tNum = nextTicketNum();
+
+  document.getElementById('t-model').textContent = it.model;
+  document.getElementById('t-type').textContent = [it.brand, it.type, it.detail].filter(Boolean).join(' · ');
+  document.getElementById('t-num').textContent = tNum;
+  document.getElementById('t-name').value = '';
+  document.getElementById('t-phone').value = '';
+  document.getElementById('t-symptom').value = '';
+  document.getElementById('t-hist').classList.remove('show');
+  document.getElementById('ov').classList.remove('open');
+
+  renderTicketPkgRow();
+  selectTicketPkg(0);
+  document.getElementById('tOv').classList.add('open');
+}
+
+function renderTicketPkgRow() {
+  const it = tItem;
+  const packages = [
+    { label:'A', warranty:'ประกัน 1 เดือน', price: it.sellA>0 ? it.sellA : 0 },
+    { label:'B', warranty:'ประกัน 2 เดือน', price: it.sellB>0 ? it.sellB : 0 },
+    { label:'C', warranty:'ค่าแรงอย่างเดียว', price: 300 }
+  ];
+  const row = document.getElementById('t-pkg-row');
+  row.innerHTML = packages.map((p,i) => `
+    <div class="t-pkg" id="t-pkg-${i}" onclick="selectTicketPkg(${i})">
+      <div class="t-pkg-n">Package ${p.label}</div>
+      <div class="t-pkg-p" style="color:${i===0?'var(--orange)':i===1?'var(--green)':'var(--muted2)'}">${p.price>0?fmt(p.price):'—'}</div>
+      <div class="t-pkg-w">${p.warranty}</div>
+    </div>`).join('');
+  window._tPackages = packages;
+}
+
+function selectTicketPkg(i) {
+  tPkgIdx = i;
+  document.querySelectorAll('.t-pkg').forEach(e => e.classList.remove('on'));
+  document.getElementById('t-pkg-'+i).classList.add('on');
+  const p = window._tPackages[i];
+  document.getElementById('t-price').value = p.price || 0;
+  renderTicketSummary();
+}
+
+function renderTicketSummary() {
+  const price = parseFloat(document.getElementById('t-price').value) || 0;
+  const cost = tItem.cost || 0;
+  const profit = price - cost;
+  document.getElementById('t-cost').textContent = fmt(cost);
+  document.getElementById('t-profit').textContent = fmt(profit);
+  document.getElementById('t-total').textContent = fmt(price);
+}
+
+function lookupHistory() {
+  const phone = document.getElementById('t-phone').value.replace(/[^0-9]/g,'');
+  const box = document.getElementById('t-hist');
+  if (phone.length < 8) { box.classList.remove('show'); return; }
+  const list = getTickets().filter(t => (t.phone||'').replace(/[^0-9]/g,'') === phone);
+  if (!list.length) { box.classList.remove('show'); return; }
+  const last = list[list.length-1];
+  box.textContent = `ลูกค้าเก่า: เคยซ่อม ${list.length} ครั้ง · ล่าสุด ${last.date} (${last.model})`;
+  box.classList.add('show');
+  if (!document.getElementById('t-name').value) document.getElementById('t-name').value = last.name || '';
+}
+
+function closeTicketForm() {
+  document.getElementById('tOv').classList.remove('open');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function saveAndPrintTicket() {
+  if (tLocked) return;
+  const name = document.getElementById('t-name').value.trim();
+  const phone = document.getElementById('t-phone').value.trim();
+  if (!name || !phone) { alert('กรุณากรอกชื่อและเบอร์โทรลูกค้า'); return; }
+
+  const symptom = document.getElementById('t-symptom').value.trim() || '—';
+  const price = parseFloat(document.getElementById('t-price').value) || 0;
+  const cost = tItem.cost || 0;
+  const pkgLabel = ['A','B','C'][tPkgIdx];
+  const pkgWarranty = ['ประกัน 1 เดือน','ประกัน 2 เดือน','ค่าแรงอย่างเดียว'][tPkgIdx];
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('th-TH', {day:'2-digit', month:'2-digit', year:'numeric'});
+
+  const ticket = {
+    num: tNum, date: dateStr, name, phone, symptom,
+    brand: tItem.brand, model: tItem.model, type: tItem.type, detail: tItem.detail,
+    supplier: tItem.supplier, cost, price, pkg: pkgLabel, warranty: pkgWarranty
+  };
+  const all = getTickets();
+  all.push(ticket);
+  saveTickets(all);
+  tLocked = true;
+
+  buildReceipt(ticket);
+  closeTicketForm();
+  showToast(`บันทึกใบงาน ${tNum} แล้ว — กำลังเปิดหน้าพิมพ์`);
+  setTimeout(() => window.print(), 400);
+}
+
+function buildReceipt(t) {
+  const profit = t.price - t.cost;
+  const termsHtml = WARRANTY_TERMS.map(x => `<li>${x}</li>`).join('');
+  document.getElementById('receiptPrint').innerHTML = `
+    <div class="rc-block">
+      <div class="rc-center">
+        <div class="rc-shop">HOT MOBILE</div>
+        <div class="rc-sub">บริการซ่อมมือถือ · Phetchabun</div>
+        <div class="rc-label">สำหรับลูกค้า</div>
+      </div>
+      <hr class="rc-hr">
+      <div class="rc-tid"><span>เลขที่ใบงาน</span><span>${t.num}</span></div>
+      <div class="rc-row"><span class="k">วันที่</span><span class="v">${t.date}</span></div>
+      <div class="rc-row"><span class="k">ลูกค้า</span><span class="v">${t.name}</span></div>
+      <div class="rc-row"><span class="k">เบอร์โทร</span><span class="v">${t.phone}</span></div>
+      <div class="rc-row"><span class="k">อาการที่แจ้ง</span><span class="v">${t.symptom}</span></div>
+      <hr class="rc-hr">
+      <div class="rc-row"><span class="k">${t.brand} ${t.model}</span></div>
+      <div class="rc-row"><span class="k">${[t.type,t.detail].filter(Boolean).join(' · ')} · Package ${t.pkg}</span></div>
+      <div class="rc-tot">
+        <div class="rc-row big"><span class="k">ยอดชำระทั้งหมด</span><span class="v">${fmt(t.price)}</span></div>
+      </div>
+      <hr class="rc-hr">
+      <div class="rc-terms">
+        <h4>เงื่อนไขการรับประกัน</h4>
+        <ol>${termsHtml}</ol>
+      </div>
+    </div>
+    <div class="rc-tear">✂ ตัดตามรอยประ ✂</div>
+    <div class="rc-block">
+      <div class="rc-center"><div class="rc-label">สำหรับร้านเก็บ</div></div>
+      <hr class="rc-hr">
+      <div class="rc-tid"><span>เลขที่ใบงาน</span><span>${t.num}</span></div>
+      <div class="rc-row"><span class="k">ลูกค้า</span><span class="v">${t.name}</span></div>
+      <div class="rc-row"><span class="k">เบอร์โทร</span><span class="v">${t.phone}</span></div>
+      <div class="rc-row"><span class="k">Supplier</span><span class="v">${t.supplier}</span></div>
+      <hr class="rc-hr">
+      <div class="rc-tot">
+        <div class="rc-row"><span class="k">ต้นทุนอะไหล่</span><span class="v">${fmt(t.cost)}</span></div>
+        <div class="rc-row"><span class="k">ราคาขายลูกค้า</span><span class="v">${fmt(t.price)}</span></div>
+        <div class="rc-row big"><span class="k">กำไรสุทธิ</span><span class="v">${fmt(profit)}</span></div>
+      </div>
+      <div class="rc-note">ใบนี้เก็บไว้ที่ร้าน ไม่ต้องมอบให้ลูกค้า</div>
+    </div>`;
+}
 
 loadData();
 </script>
