@@ -49,24 +49,32 @@ header{background:var(--panel);border-bottom:1px solid var(--border);padding:14p
 .rc{background:var(--orange-glow);border:1px solid var(--orange-dim);color:var(--orange);padding:2px 8px;border-radius:10px;font-size:10px}
 .updated{font-size:10px;color:var(--muted);margin-left:auto;font-family:'IBM Plex Mono',monospace}
 
-.card{background:var(--panel);border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden;cursor:pointer;transition:border-color .15s}
-.card:hover{border-color:var(--border2)}
-.card-top{padding:14px 16px 12px;display:flex;align-items:flex-start;gap:12px}
-.brand-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:1px;padding:4px 10px;border-radius:4px;flex-shrink:0;margin-top:2px;text-transform:uppercase}
-.ci{flex:1;min-width:0}
-.cmodel{font-size:16px;font-weight:700;margin-bottom:4px;line-height:1.3;word-break:break-word;white-space:normal}
-.cdetail{font-size:13px;color:var(--muted2);line-height:1.4;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.prices{display:flex;gap:10px;align-items:center;flex-shrink:0;margin-left:8px}
-.pa{text-align:right}
-.pa-n{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;color:var(--orange);line-height:1}
-.pa-l{font-size:10px;color:var(--muted);text-align:right;margin-top:2px}
-.pb{text-align:right;border-left:1px solid var(--border);padding-left:10px}
-.pb-n{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:var(--green);line-height:1}
-.pb-l{font-size:10px;color:var(--muted);text-align:right;margin-top:2px}
-.card-bot{padding:9px 16px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,0.015);align-items:center}
-.meta{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted2);display:flex;align-items:center;gap:4px}
-.meta span{color:var(--text)}
-.sup{font-family:'IBM Plex Mono',monospace;font-size:10px;padding:3px 8px;border-radius:3px;margin-left:auto}
+#rl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--panel);border:1.5px solid var(--border2);border-radius:10px;padding:14px 14px 12px;cursor:pointer;transition:border-color .15s;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:var(--orange-dim)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.brand-badge{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.5px;padding:3px 8px;border-radius:4px;text-transform:uppercase;flex-shrink:0}
+.cmodel{font-size:16px;font-weight:700;line-height:1.35;word-break:break-word;white-space:normal}
+.cbadges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ctype{display:inline-flex;align-items:center;gap:5px;font-family:'IBM Plex Sans Thai';font-size:12px;font-weight:600;padding:4px 9px;border-radius:5px;width:fit-content}
+.prices{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--border2);padding-top:10px;margin-top:2px}
+.pa-n{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--orange);line-height:1}
+.pa-l{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
+.meta{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted2)}
+.sup{font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:3px 7px;border-radius:4px}
+
+/* สีตามหมวดหมู่มาตรฐาน — แยกจากสีเกรดชัดเจน กันสับสน */
+.type-screen{background:rgba(34,211,238,.12);color:#22d3ee}
+.type-battery{background:rgba(74,222,128,.12);color:#4ade80}
+.type-back{background:rgba(148,163,184,.12);color:#94a3b8}
+.type-flex{background:rgba(129,140,248,.12);color:#818cf8}
+.type-camera{background:rgba(244,114,182,.12);color:#f472b6}
+.type-speaker{background:rgba(192,132,252,.12);color:#c084fc}
+.type-charge{background:rgba(251,191,36,.12);color:#fbbf24}
+.type-screw{background:rgba(163,163,163,.12);color:#a3a3a3}
+.type-button{background:rgba(250,204,21,.12);color:#facc15}
+.type-board{background:rgba(248,113,113,.12);color:#f87171}
+.type-other{background:rgba(138,145,156,.12);color:#8a919c}
 
 .g-tft{background:rgba(96,165,250,0.12);color:var(--blue);border:1px solid rgba(96,165,250,0.25);padding:2px 7px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600}
 .g-oled{background:rgba(167,139,250,0.12);color:var(--purple);border:1px solid rgba(167,139,250,0.25);padding:2px 7px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600}
@@ -422,6 +430,23 @@ function gradeClass(d) {
   return 'g-other';
 }
 
+// รวมหมวดหมู่จากทั้ง LEEPLUS (LCD, ...) และ RAP3G (จอ+ทัช, แบตเตอรี่, ...) ให้เป็นชุดเดียวกัน
+function typeCategory(it) {
+  const s = ((it.type||'') + ' ' + (it.detail||'')).toLowerCase();
+  if (s.includes('lcd') || s.includes('จอ') || s.includes('ทัช') || s.includes('กระจก')) return {icon:'🖥️', label:'จอ', cls:'type-screen'};
+  if (s.includes('แบต')) return {icon:'🔋', label:'แบตเตอรี่', cls:'type-battery'};
+  if (s.includes('ฝาหลัง')) return {icon:'🛡️', label:'ฝาหลัง', cls:'type-back'};
+  if (s.includes('แพร') || s.includes('แพ')) return {icon:'〰️', label:'สายแพร', cls:'type-flex'};
+  if (s.includes('น็อต') || s.includes('น๊อต') || s.includes('สกรู')) return {icon:'🔩', label:'น็อต/สกรู', cls:'type-screw'};
+  if (s.includes('ก้นชาร์จ') || s.includes('ตูดชาร์จ') || s.includes('พอร์ตชาร์จ')) return {icon:'🔌', label:'ก้นชาร์จ', cls:'type-charge'};
+  if (s.includes('กล้อง') || s.includes('เลนส์')) return {icon:'📷', label:'กล้อง', cls:'type-camera'};
+  if (s.includes('ลำโพง') || s.includes('หูฟัง') || s.includes('ไมค์')) return {icon:'🔊', label:'ลำโพง/หูฟัง', cls:'type-speaker'};
+  if (s.includes('ปุ่ม') || s.includes('สวิตช์') || s.includes('สวิทช์')) return {icon:'🔘', label:'ปุ่มกด/สวิตช์', cls:'type-button'};
+  if (s.includes('บอร์ด') || s.includes('เมนบอร์ด')) return {icon:'🧩', label:'บอร์ด/เมนบอร์ด', cls:'type-board'};
+  if (s.includes('ถาดซิม') || s.includes('ซิม') || s.includes('สายชาร์จ') || s.includes('อแดปเตอร์')) return {icon:'🧷', label:'อุปกรณ์เสริม', cls:'type-other'};
+  return {icon:'❓', label: it.type || 'อื่นๆ', cls:'type-other'};
+}
+
 function brandClass(b) {
   const m = {Apple:'b-apple',Samsung:'b-samsung',Oppo:'b-oppo',Vivo:'b-vivo',Realme:'b-realme',Xiaomi:'b-xiaomi',Infinix:'b-infinix'};
   return m[b]||'b-other';
@@ -441,29 +466,24 @@ function render(items) {
     const bc = brandClass(it.brand);
     const gc = gradeClass(it.detail||it.type);
     const sc = it.supplier==='LEEPLUS'?'s-leeplus':'s-rap3g';
+    const tc = typeCategory(it);
     const isNew = it.note==='NEW';
     const hasPrice = it.sellA > 0;
     return `<div class="card" onclick="openPopup(${i})">
       <div class="card-top">
         <div class="brand-badge ${bc}">${it.brand}</div>
-        <div class="ci">
-          <div class="cmodel">${it.model}${isNew?'<span class="new-b">NEW</span>':''}</div>
-          <div class="cdetail">
-            <span class="${gc}">${it.detail||it.type||'—'}</span>
-            ${it.type&&it.detail?'<span style="color:var(--border2)">·</span><span>'+it.type+'</span>':''}
-          </div>
-        </div>
-        <div class="prices">
-          ${hasPrice
-            ?`<div class="pa"><div class="pa-n">${fmt(it.sellA)}</div><div class="pa-l">PKG A</div></div>
-              <div class="pb"><div class="pb-n">${fmt(it.sellB)}</div><div class="pb-l">PKG B</div></div>`
-            :`<div class="pa"><div class="pa-n" style="color:var(--muted2);font-size:15px">${fmt(it.cost)}</div><div class="pa-l">ทุน</div></div>`}
-        </div>
-      </div>
-      <div class="card-bot">
-        <div class="meta">ทุน <span>${fmt(it.cost)}</span></div>
-        ${hasPrice?`<div class="meta">กำไร <span style="color:var(--green)">${fmt(it.sellA-it.cost)}</span></div>`:''}
         <div class="sup ${sc}">${it.supplier}</div>
+      </div>
+      <div class="cmodel">${it.model}${isNew?'<span class="new-b">NEW</span>':''}</div>
+      <div class="cbadges">
+        <div class="ctype ${tc.cls}">${tc.icon} ${tc.label}</div>
+        ${it.detail?`<span class="${gc}">${it.detail}</span>`:''}
+      </div>
+      <div class="prices">
+        ${hasPrice
+          ?`<div><div class="pa-n">${fmt(it.sellA)}</div><div class="pa-l">PKG A</div></div>`
+          :`<div><div class="pa-n" style="color:var(--muted2);font-size:18px">${fmt(it.cost)}</div><div class="pa-l">ทุน</div></div>`}
+        <div class="meta">${hasPrice?`ทุน ${fmt(it.cost)}`:'&nbsp;'}</div>
       </div>
     </div>`;
   }).join('');
