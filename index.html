@@ -7,110 +7,110 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
 :root{
-  --black:#08090a;--panel:#0f1011;--panel2:#141618;
-  --border:#1c1f22;--border2:#272c31;
-  --orange:#ff6b1a;--orange-dim:#7a3008;--orange-glow:rgba(255,107,26,0.10);
-  --text:#e2e2e2;--muted:#52595f;--muted2:#8a919c;
-  --green:#22c55e;--blue:#60a5fa;--yellow:#f59e0b;--purple:#a78bfa;--red:#ef4444;
+  --black:#f2f4f7;--panel:#ffffff;--panel2:#fafbfc;
+  --border:#e7eaee;--border2:#dde1e6;
+  --orange:#ff6b1a;--orange-dim:#ffb98a;--orange-glow:rgba(255,107,26,0.10);
+  --text:#1c2126;--muted:#8a919c;--muted2:#6b7280;
+  --green:#16a34a;--blue:#2563eb;--yellow:#b45309;--purple:#7c3aed;--red:#dc2626;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--black);color:var(--text);font-family:'IBM Plex Sans Thai',sans-serif;font-size:15px;min-height:100vh}
+body{background:#e4e7ec;color:var(--text);font-family:'IBM Plex Sans Thai',sans-serif;font-size:15px;min-height:100vh}
 
-header{background:var(--panel);border-bottom:1px solid var(--border);padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
-.logo{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:var(--orange)}
-.logo span{color:var(--text);font-weight:400}
-.hbadge{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-left:auto}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--muted);transition:background .3s}
-.dot.live{background:var(--green);box-shadow:0 0 6px var(--green)}
-.dot.err{background:var(--red)}
+header{background:var(--orange);border-bottom:none;padding:16px 16px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+.logo{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:#fff}
+.logo span{color:rgba(255,255,255,.85);font-weight:400}
+.hbadge{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.75);text-transform:uppercase;margin-left:auto}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);transition:background .3s}
+.dot.live{background:#bbf7d0;box-shadow:0 0 6px #bbf7d0}
+.dot.err{background:#fecaca}
 
-.sw{padding:14px 16px;background:var(--panel);border-bottom:1px solid var(--border)}
+.sw{padding:14px 16px;background:var(--orange);border-bottom:none}
 .sb{display:flex;gap:8px;margin-bottom:10px}
-.si{flex:1;background:var(--black);border:1px solid var(--border2);border-radius:8px;padding:13px 16px;color:var(--text);font-family:'IBM Plex Sans Thai',sans-serif;font-size:16px;outline:none;transition:border-color .15s}
-.si:focus{border-color:var(--orange)}
-.si::placeholder{color:var(--muted)}
-.sbtn{background:var(--orange);border:none;border-radius:8px;padding:13px 18px;color:#fff;font-size:20px;cursor:pointer}
-.rbtn{background:var(--panel2);border:1px solid var(--border2);border-radius:8px;padding:13px 14px;color:var(--muted2);font-size:16px;cursor:pointer;transition:color .15s}
-.rbtn:hover{color:var(--text)}
+.si{flex:1;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:13px 16px;color:#fff;font-family:'IBM Plex Sans Thai',sans-serif;font-size:16px;outline:none;transition:border-color .15s}
+.si:focus{border-color:#fff}
+.si::placeholder{color:rgba(255,255,255,.75)}
+.sbtn{background:#fff;border:none;border-radius:10px;padding:13px 18px;color:var(--orange);font-size:20px;cursor:pointer}
+.rbtn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:13px 14px;color:#fff;font-size:16px;cursor:pointer;transition:opacity .15s}
+.rbtn:hover{opacity:.8}
 
 .fr{display:flex;gap:6px;flex-wrap:wrap}
-.chip{padding:6px 14px;border:1px solid var(--border2);border-radius:20px;font-size:12px;font-family:'IBM Plex Mono',monospace;cursor:pointer;color:var(--muted2);background:transparent;transition:all .15s;white-space:nowrap}
-.chip:hover{border-color:var(--muted2);color:var(--text)}
-.chip.active{border-color:var(--orange);color:var(--orange);background:var(--orange-glow)}
+.chip{padding:6px 14px;border:1px solid rgba(255,255,255,.3);border-radius:20px;font-size:12px;font-family:'IBM Plex Mono',monospace;cursor:pointer;color:rgba(255,255,255,.85);background:rgba(255,255,255,.08);transition:all .15s;white-space:nowrap}
+.chip:hover{border-color:#fff;color:#fff}
+.chip.active{border-color:#fff;color:var(--orange);background:#fff}
 
-.stats{display:flex;border-bottom:1px solid var(--border);background:var(--panel2)}
+.stats{display:flex;border-bottom:1px solid var(--border);background:var(--panel)}
 .stat{flex:1;padding:10px 14px;text-align:center;border-right:1px solid var(--border)}
 .stat:last-child{border-right:none}
 .stat-n{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:var(--orange);line-height:1}
 .stat-l{font-size:10px;color:var(--muted2);margin-top:2px}
 
 .rw{padding:12px 16px}
-.rh{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.rc{background:var(--orange-glow);border:1px solid var(--orange-dim);color:var(--orange);padding:2px 8px;border-radius:10px;font-size:10px}
+.rh{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted2);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.rc{background:var(--orange-glow);border:1px solid rgba(255,107,26,.3);color:var(--orange);padding:2px 8px;border-radius:10px;font-size:10px}
 .updated{font-size:10px;color:var(--muted);margin-left:auto;font-family:'IBM Plex Mono',monospace}
 
 #rl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:var(--panel);border:1.5px solid var(--border2);border-radius:10px;padding:14px 14px 12px;cursor:pointer;transition:border-color .15s;display:flex;flex-direction:column;gap:10px}
-.card:hover{border-color:var(--orange-dim)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 14px 12px;cursor:pointer;transition:box-shadow .15s,border-color .15s;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
+.card:hover{border-color:var(--orange-dim);box-shadow:0 4px 12px rgba(16,24,40,.08)}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
-.brand-badge{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.5px;padding:3px 8px;border-radius:4px;text-transform:uppercase;flex-shrink:0}
-.cmodel{font-size:16px;font-weight:700;line-height:1.35;word-break:break-word;white-space:normal}
+.brand-badge{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.5px;padding:3px 8px;border-radius:5px;text-transform:uppercase;flex-shrink:0}
+.cmodel{font-size:16px;font-weight:700;line-height:1.35;word-break:break-word;white-space:normal;color:var(--text)}
 .cbadges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.ctype{display:inline-flex;align-items:center;gap:5px;font-family:'IBM Plex Sans Thai';font-size:12px;font-weight:600;padding:4px 9px;border-radius:5px;width:fit-content}
-.prices{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--border2);padding-top:10px;margin-top:2px}
+.ctype{display:inline-flex;align-items:center;gap:5px;font-family:'IBM Plex Sans Thai';font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;width:fit-content}
+.prices{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--border);padding-top:10px;margin-top:2px}
 .pa-n{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--orange);line-height:1}
 .pa-l{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
 .meta{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted2)}
-.sup{font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:3px 7px;border-radius:4px}
+.sup{font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:3px 7px;border-radius:5px}
 
-/* สีตามหมวดหมู่มาตรฐาน — แยกจากสีเกรดชัดเจน กันสับสน */
-.type-screen{background:rgba(34,211,238,.12);color:#22d3ee}
-.type-battery{background:rgba(74,222,128,.12);color:#4ade80}
-.type-back{background:rgba(148,163,184,.12);color:#94a3b8}
-.type-flex{background:rgba(129,140,248,.12);color:#818cf8}
-.type-camera{background:rgba(244,114,182,.12);color:#f472b6}
-.type-speaker{background:rgba(192,132,252,.12);color:#c084fc}
-.type-charge{background:rgba(251,191,36,.12);color:#fbbf24}
-.type-screw{background:rgba(163,163,163,.12);color:#a3a3a3}
-.type-button{background:rgba(250,204,21,.12);color:#facc15}
-.type-board{background:rgba(248,113,113,.12);color:#f87171}
-.type-other{background:rgba(138,145,156,.12);color:#8a919c}
+/* สีตามหมวดหมู่มาตรฐาน — แยกจากสีเกรดชัดเจน กันสับสน (โทนสว่าง) */
+.type-screen{background:#e6f7fb;color:#0891b2}
+.type-battery{background:#e9f9ee;color:#16a34a}
+.type-back{background:#f1f2f4;color:#64748b}
+.type-flex{background:#eef0fe;color:#4f46e5}
+.type-camera{background:#fdf0f7;color:#db2777}
+.type-speaker{background:#f6f0fe;color:#9333ea}
+.type-charge{background:#fff8e6;color:#b45309}
+.type-screw{background:#f1f2f4;color:#64748b}
+.type-button{background:#fefce8;color:#a16207}
+.type-board{background:#fef2f2;color:#dc2626}
+.type-other{background:#f1f2f4;color:#6b7280}
 
-.g-tft{background:rgba(96,165,250,0.12);color:var(--blue);border:1px solid rgba(96,165,250,0.25);padding:2px 7px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600}
-.g-oled{background:rgba(167,139,250,0.12);color:var(--purple);border:1px solid rgba(167,139,250,0.25);padding:2px 7px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600}
-.g-ori{background:rgba(245,158,11,0.12);color:var(--yellow);border:1px solid rgba(245,158,11,0.25);padding:2px 7px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600}
-.g-incell{background:rgba(34,197,94,0.10);color:var(--green);border:1px solid rgba(34,197,94,0.2);padding:2px 7px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600}
-.g-other{background:rgba(255,255,255,0.05);color:var(--muted2);border:1px solid var(--border);padding:2px 7px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:10px}
-.new-b{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;padding:1px 5px;border-radius:2px;margin-left:5px;background:rgba(34,197,94,0.12);color:var(--green);border:1px solid rgba(34,197,94,0.25);font-weight:600;vertical-align:middle}
+.g-tft{background:#eaf2ff;color:#2563eb;border:1px solid #cfe0fd;padding:2px 7px;border-radius:5px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600}
+.g-oled{background:#f5f0fe;color:#7c3aed;border:1px solid #e5d9fc;padding:2px 7px;border-radius:5px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600}
+.g-ori{background:#fff7e6;color:#b45309;border:1px solid #fbe8bf;padding:2px 7px;border-radius:5px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600}
+.g-incell{background:#eafbf0;color:#15803d;border:1px solid #cdf2db;padding:2px 7px;border-radius:5px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600}
+.g-other{background:#f1f2f4;color:var(--muted2);border:1px solid var(--border);padding:2px 7px;border-radius:5px;font-family:'IBM Plex Mono',monospace;font-size:10px}
+.new-b{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;padding:1px 5px;border-radius:4px;margin-left:5px;background:#eafbf0;color:#15803d;border:1px solid #cdf2db;font-weight:600;vertical-align:middle}
 
-.b-apple{background:rgba(255,255,255,0.07);color:#e0e0e0}
-.b-samsung{background:rgba(26,100,255,0.13);color:#60a5fa}
-.b-oppo{background:rgba(34,197,94,0.10);color:#4ade80}
-.b-vivo{background:rgba(168,85,247,0.12);color:#c084fc}
-.b-realme{background:rgba(245,158,11,0.12);color:#fbbf24}
-.b-xiaomi{background:rgba(239,68,68,0.12);color:#f87171}
-.b-infinix{background:rgba(20,184,166,0.12);color:#2dd4bf}
-.b-other{background:rgba(255,255,255,0.05);color:var(--muted2)}
-.s-leeplus{background:rgba(255,107,26,0.12);color:var(--orange);border:1px solid rgba(255,107,26,0.2)}
-.s-rap3g{background:rgba(96,165,250,0.10);color:var(--blue);border:1px solid rgba(96,165,250,0.2)}
+.b-apple{background:#f1f2f4;color:#3f4650}
+.b-samsung{background:#eaf2ff;color:#2563eb}
+.b-oppo{background:#eafbf0;color:#15803d}
+.b-vivo{background:#f5f0fe;color:#7c3aed}
+.b-realme{background:#fff7e6;color:#b45309}
+.b-xiaomi{background:#fef2f2;color:#dc2626}
+.b-infinix{background:#e6fbfa;color:#0f766e}
+.b-other{background:#f1f2f4;color:var(--muted2)}
+.s-leeplus{background:var(--orange-glow);color:var(--orange);border:1px solid rgba(255,107,26,.25)}
+.s-rap3g{background:#eaf2ff;color:#2563eb;border:1px solid #cfe0fd}
 
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:50;align-items:flex-end;justify-content:center}
+.overlay{display:none;position:fixed;inset:0;background:rgba(20,24,28,0.55);z-index:50;align-items:flex-end;justify-content:center}
 .overlay.open{display:flex}
-.popup{background:var(--panel);border:1px solid var(--border2);border-radius:12px 12px 0 0;padding:24px 20px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto}
+.popup{background:var(--panel);border:1px solid var(--border);border-radius:16px 16px 0 0;padding:24px 20px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto;box-shadow:0 -8px 30px rgba(16,24,40,.15)}
 .popup-close{float:right;background:none;border:none;color:var(--muted2);font-size:22px;cursor:pointer}
 .popup-brand{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--muted2);margin-bottom:6px;text-transform:uppercase}
-.popup-model{font-size:20px;font-weight:700;margin-bottom:4px;line-height:1.3}
+.popup-model{font-size:20px;font-weight:700;margin-bottom:4px;line-height:1.3;color:var(--text)}
 .popup-type{font-size:13px;color:var(--muted2);margin-bottom:20px}
 .pkg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
-.pkg-box{background:var(--black);border:1px solid var(--border2);border-radius:6px;padding:12px;text-align:center}
+.pkg-box{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
 .pkg-name{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--muted2);text-transform:uppercase;margin-bottom:6px}
-.pkg-price{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;line-height:1;margin-bottom:4px}
+.pkg-price{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;line-height:1;margin-bottom:4px;color:var(--text)}
 .pkg-warranty{font-size:10px;color:var(--muted2)}
 .popup-meta{display:flex;flex-direction:column;gap:0}
 .pm-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
 .pm-row:last-child{border-bottom:none}
 .pm-label{font-size:12px;color:var(--muted2)}
-.pm-value{font-size:13px;font-weight:600;font-family:'IBM Plex Mono',monospace}
+.pm-value{font-size:13px;font-weight:600;font-family:'IBM Plex Mono',monospace;color:var(--text)}
 
 .loading{text-align:center;padding:48px 20px;color:var(--muted2)}
 .spin{width:32px;height:32px;border-radius:50%;border:2px solid var(--border2);border-top-color:var(--orange);animation:spin .8s linear infinite;margin:0 auto 12px}
@@ -126,31 +126,54 @@ header{background:var(--panel);border-bottom:1px solid var(--border);padding:14p
 
 .t-field{margin-bottom:14px}
 .t-label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--muted2);text-transform:uppercase;margin-bottom:6px;display:block}
-.t-input,.t-textarea{width:100%;background:var(--black);border:1px solid var(--border2);border-radius:8px;padding:11px 13px;color:var(--text);font-family:'IBM Plex Sans Thai',sans-serif;font-size:14px;outline:none}
+.t-input,.t-textarea{width:100%;background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:11px 13px;color:var(--text);font-family:'IBM Plex Sans Thai',sans-serif;font-size:14px;outline:none}
 .t-input:focus,.t-textarea:focus{border-color:var(--orange)}
 .t-textarea{resize:none;height:60px}
 .t-hist{font-size:11px;color:var(--blue);margin-top:6px;display:none}
 .t-hist.show{display:block}
 
+/* ── การ์ดสมาชิก ── */
+.mcard{border-radius:12px;padding:14px;margin-top:8px;margin-bottom:14px;border:1.5px solid var(--border);background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.05);display:none}
+.mcard.show{display:block}
+.mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mtier{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:12px;padding:4px 10px;border-radius:7px}
+.mtier.member{background:var(--orange-glow);color:var(--orange)}
+.mtier.vip{background:#fdf3d9;color:#b8860b}
+.mtier.newc{background:#f1f2f4;color:var(--muted2)}
+.mpts{font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:700;color:var(--text)}
+.mpts-l{font-size:9.5px;color:var(--muted2);text-align:right}
+.mprog{margin-bottom:11px}
+.mprog-txt{font-size:11px;color:var(--muted2);margin-bottom:5px;display:flex;justify-content:space-between}
+.mprog-bar{height:6px;background:#eef0f3;border-radius:4px;overflow:hidden}
+.mprog-fill{height:100%;background:var(--orange);border-radius:4px;transition:width .3s}
+.mprog-fill.vip{background:#e8b23d}
+.redeem-row{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border)}
+.redeem-txt{font-size:12.5px;font-weight:600;color:var(--text)}
+.redeem-sub{font-size:10.5px;color:var(--muted2)}
+.mtoggle{width:40px;height:23px;border-radius:14px;background:#e9ebee;border:1.5px solid var(--border);position:relative;cursor:pointer;flex-shrink:0}
+.mtoggle.on{background:var(--orange-glow);border-color:var(--orange)}
+.mtoggle-dot{position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
+.mtoggle.on .mtoggle-dot{left:19px;background:var(--orange)}
+
 .t-pkg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.t-pkg{background:var(--black);border:1px solid var(--border2);border-radius:8px;padding:11px 6px;text-align:center;cursor:pointer}
+.t-pkg{background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:11px 6px;text-align:center;cursor:pointer}
 .t-pkg.on{border-color:var(--orange);background:var(--orange-glow)}
 .t-pkg-n{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted2);text-transform:uppercase;margin-bottom:4px}
-.t-pkg-p{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600}
+.t-pkg-p{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:var(--text)}
 .t-pkg-w{font-size:9px;color:var(--muted);margin-top:2px}
 
-.t-sum{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:16px}
+.t-sum{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:16px}
 .t-srow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted2);margin-bottom:6px}
 .t-srow:last-child{margin-bottom:0;padding-top:8px;border-top:1px solid var(--border);font-size:14px;font-weight:700;color:var(--green)}
 .t-srow b{font-family:'IBM Plex Mono',monospace;color:var(--text)}
 .t-note{font-size:10px;color:var(--muted);margin-top:8px;line-height:1.5}
 
 .t-btns{display:flex;gap:8px}
-.t-btn{flex:1;border:none;border-radius:8px;padding:13px;font-family:'IBM Plex Sans Thai',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
-.t-btn.cancel{background:var(--panel2);color:var(--muted2);border:1px solid var(--border2)}
+.t-btn{flex:1;border:none;border-radius:10px;padding:13px;font-family:'IBM Plex Sans Thai',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+.t-btn.cancel{background:#eef0f3;color:var(--muted2);border:1px solid var(--border)}
 .t-btn.save{background:var(--orange);color:#fff}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#08120a;font-family:'IBM Plex Sans Thai',sans-serif;font-size:13px;font-weight:600;padding:11px 18px;border-radius:8px;z-index:100;display:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:#fff;font-family:'IBM Plex Sans Thai',sans-serif;font-size:13px;font-weight:600;padding:11px 18px;border-radius:10px;z-index:100;display:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .toast.show{display:block}
 
 /* ── ใบเสร็จ (สำหรับพิมพ์เท่านั้น) ── */
@@ -279,9 +302,25 @@ header{background:var(--panel);border-bottom:1px solid var(--border);padding:14p
     </div>
     <div class="t-field">
       <label class="t-label">เบอร์โทร</label>
-      <input class="t-input" id="t-phone" placeholder="08X-XXX-XXXX" oninput="lookupHistory()">
+      <input class="t-input" id="t-phone" placeholder="08X-XXX-XXXX" oninput="lookupHistory(); onPhoneChange()">
       <div class="t-hist" id="t-hist"></div>
     </div>
+
+    <div class="mcard" id="mcard">
+      <div class="mtop">
+        <div class="mtier" id="mtierBadge">Member</div>
+        <div style="text-align:right"><div class="mpts" id="mpts">0</div><div class="mpts-l">แต้มคงเหลือ</div></div>
+      </div>
+      <div class="mprog" id="mprogWrap">
+        <div class="mprog-txt"><span id="mprogTxt">ซ่อมมาแล้ว 0 ครั้ง</span><span id="mprogGoal"></span></div>
+        <div class="mprog-bar"><div class="mprog-fill" id="mprogFill" style="width:0%"></div></div>
+      </div>
+      <div class="redeem-row">
+        <div><div class="redeem-txt">ใช้แต้มแลกส่วนลด</div><div class="redeem-sub" id="redeemSub"></div></div>
+        <div class="mtoggle" id="mtoggle" onclick="toggleRedeem()"><div class="mtoggle-dot"></div></div>
+      </div>
+    </div>
+
     <div class="t-field">
       <label class="t-label">อาการที่แจ้งซ่อม</label>
       <textarea class="t-textarea" id="t-symptom" placeholder="เช่น จอแตก เปิดไม่ติด"></textarea>
@@ -300,6 +339,7 @@ header{background:var(--panel);border-bottom:1px solid var(--border);padding:14p
     <div class="t-sum">
       <div class="t-srow"><span>ต้นทุนอะไหล่</span><b id="t-cost"></b></div>
       <div class="t-srow"><span>กำไรสุทธิ</span><b id="t-profit"></b></div>
+      <div class="t-srow" id="t-discount-row" style="display:none"><span>ส่วนลดจากแต้ม</span><b id="t-discount" style="color:var(--green)"></b></div>
       <div class="t-srow"><span>ยอดชำระลูกค้า</span><b id="t-total"></b></div>
     </div>
     <div class="t-note">หลังกด "บันทึก + พิมพ์ใบเสร็จ" ราคาจะถูกล็อก แก้ไขย้อนหลังไม่ได้</div>
@@ -554,6 +594,13 @@ const WARRANTY_TERMS = [
 
 let tItem = null, tPkgIdx = 0, tLocked = false, tNum = '';
 
+/* ── ระบบสมาชิก ── */
+const MEMBER_API = 'https://script.google.com/macros/s/AKfycbyPxEzy5k8iwvHQVnmkxYdqW9-G-03TrFb3wy_7EETI3x0mPJQRNDKm-tMB8vXmiKA2PQ/exec';
+const VIP_THRESHOLD = 3;
+let memberInfo = null;   // { found, tier, visits, points, totalSpend, isNew }
+let redeemOn = false;
+let phoneDebounce = null;
+
 function getTickets() {
   try { return JSON.parse(localStorage.getItem('hotmobile_tickets') || '[]'); }
   catch(e) { return []; }
@@ -584,6 +631,10 @@ function openTicketForm() {
   document.getElementById('t-symptom').value = '';
   document.getElementById('t-hist').classList.remove('show');
   document.getElementById('ov').classList.remove('open');
+  memberInfo = null;
+  redeemOn = false;
+  document.getElementById('mcard').classList.remove('show');
+  document.getElementById('mtoggle').classList.remove('on');
 
   renderTicketPkgRow();
   selectTicketPkg(0);
@@ -619,10 +670,103 @@ function selectTicketPkg(i) {
 function renderTicketSummary() {
   const price = parseFloat(document.getElementById('t-price').value) || 0;
   const cost = tItem.cost || 0;
-  const profit = price - cost;
+  const discount = getRedeemDiscount(price);
+  const finalPrice = Math.max(0, price - discount);
+  const profit = finalPrice - cost;
   document.getElementById('t-cost').textContent = fmt(cost);
   document.getElementById('t-profit').textContent = fmt(profit);
-  document.getElementById('t-total').textContent = fmt(price);
+  const drow = document.getElementById('t-discount-row');
+  if (discount > 0) {
+    drow.style.display = 'flex';
+    document.getElementById('t-discount').textContent = '-' + fmt(discount);
+  } else {
+    drow.style.display = 'none';
+  }
+  document.getElementById('t-total').textContent = fmt(finalPrice);
+}
+
+function getRedeemDiscount(price) {
+  if (!redeemOn || !memberInfo || !memberInfo.found) return 0;
+  const maxByPoints = Math.floor((memberInfo.points||0) / 10) * 10; // 10 แต้ม = 10 บาท ส่วนลด (REDEEM_RATE)
+  return Math.min(maxByPoints, price);
+}
+
+function onPhoneChange() {
+  clearTimeout(phoneDebounce);
+  const raw = document.getElementById('t-phone').value.trim();
+  const digits = raw.replace(/[^0-9]/g,'');
+  if (digits.length < 9) {
+    memberInfo = null;
+    document.getElementById('mcard').classList.remove('show');
+    renderTicketSummary();
+    return;
+  }
+  phoneDebounce = setTimeout(() => fetchMemberInfo(raw), 500);
+}
+
+async function fetchMemberInfo(phone) {
+  try {
+    const res = await fetch(MEMBER_API + '?phone=' + encodeURIComponent(phone));
+    const data = await res.json();
+    memberInfo = data;
+    renderMemberCard();
+  } catch (err) {
+    memberInfo = null;
+    document.getElementById('mcard').classList.remove('show');
+  }
+  renderTicketSummary();
+}
+
+function renderMemberCard() {
+  const mcard = document.getElementById('mcard');
+  if (!memberInfo) { mcard.classList.remove('show'); return; }
+  mcard.classList.add('show');
+
+  const badge = document.getElementById('mtierBadge');
+  const toggle = document.getElementById('mtoggle');
+
+  if (!memberInfo.found) {
+    badge.textContent = 'ลูกค้าใหม่';
+    badge.className = 'mtier newc';
+    document.getElementById('mpts').textContent = '0';
+    document.getElementById('mprogWrap').style.display = 'none';
+    document.getElementById('redeemSub').textContent = 'จะเริ่มเป็น Member ทันทีที่บันทึกใบงานนี้';
+    toggle.style.opacity = '.3';
+    toggle.style.pointerEvents = 'none';
+    return;
+  }
+
+  toggle.style.opacity = '1';
+  toggle.style.pointerEvents = 'auto';
+  document.getElementById('mprogWrap').style.display = 'block';
+
+  const isVip = memberInfo.tier === 'VIP';
+  badge.textContent = isVip ? '⭐ VIP' : 'Member';
+  badge.className = 'mtier ' + (isVip ? 'vip' : 'member');
+  document.getElementById('mpts').textContent = memberInfo.points || 0;
+
+  const visits = memberInfo.visits || 0;
+  document.getElementById('mprogTxt').textContent = `ซ่อมมาแล้ว ${visits} ครั้ง`;
+  const fill = document.getElementById('mprogFill');
+  if (isVip) {
+    document.getElementById('mprogGoal').textContent = 'ระดับสูงสุดแล้ว';
+    fill.style.width = '100%';
+    fill.classList.add('vip');
+  } else {
+    const need = Math.max(0, VIP_THRESHOLD - visits);
+    document.getElementById('mprogGoal').textContent = need>0 ? `อีก ${need} ครั้งเป็น VIP` : 'ครบเกณฑ์ VIP แล้ว';
+    fill.style.width = Math.min(100, visits/VIP_THRESHOLD*100) + '%';
+    fill.classList.remove('vip');
+  }
+  const maxDiscount = Math.floor((memberInfo.points||0)/10)*10;
+  document.getElementById('redeemSub').textContent = `แลกได้สูงสุด ${maxDiscount} บาท (${memberInfo.points||0} แต้ม)`;
+}
+
+function toggleRedeem() {
+  if (!memberInfo || !memberInfo.found) return;
+  redeemOn = !redeemOn;
+  document.getElementById('mtoggle').classList.toggle('on', redeemOn);
+  renderTicketSummary();
 }
 
 function lookupHistory() {
@@ -655,7 +799,10 @@ function saveAndPrintTicket() {
   if (!name || !phone) { alert('กรุณากรอกชื่อและเบอร์โทรลูกค้า'); return; }
 
   const symptom = document.getElementById('t-symptom').value.trim() || '—';
-  const price = parseFloat(document.getElementById('t-price').value) || 0;
+  const listedPrice = parseFloat(document.getElementById('t-price').value) || 0;
+  const pointsDiscount = getRedeemDiscount(listedPrice);
+  const price = Math.max(0, listedPrice - pointsDiscount);
+  const pointsUsed = pointsDiscount > 0 ? Math.round(pointsDiscount / 10) : 0;
   const cost = tItem.cost || 0;
   const pkgLabel = ['A','B','C'][tPkgIdx];
   const pkgWarranty = ['ประกัน 1 เดือน','ประกัน 2 เดือน','ค่าแรงอย่างเดียว'][tPkgIdx];
@@ -665,12 +812,19 @@ function saveAndPrintTicket() {
   const ticket = {
     num: tNum, date: dateStr, name, phone, symptom,
     brand: tItem.brand, model: tItem.model, type: tItem.type, detail: tItem.detail,
-    supplier: tItem.supplier, cost, price, pkg: pkgLabel, warranty: pkgWarranty
+    supplier: tItem.supplier, cost, price, listedPrice, pointsUsed, pkg: pkgLabel, warranty: pkgWarranty
   };
   const all = getTickets();
   all.push(ticket);
   saveTickets(all);
   tLocked = true;
+
+  // ซิงก์กับระบบสมาชิก (POST แบบ text/plain กัน CORS preflight ของ Apps Script)
+  fetch(MEMBER_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ phone, name, amount: price, pointsRedeemed: pointsUsed })
+  }).catch(err => console.error('member sync failed', err));
 
   buildReceipt(ticket);
   closeTicketForm();
@@ -698,6 +852,8 @@ function buildReceipt(t) {
       <div class="rc-row"><span class="k">${t.brand} ${t.model}</span></div>
       <div class="rc-row"><span class="k">${[t.type,t.detail].filter(Boolean).join(' · ')} · Package ${t.pkg}</span></div>
       <div class="rc-tot">
+        ${t.pointsUsed>0?`<div class="rc-row"><span class="k">ราคาก่อนหักแต้ม</span><span class="v">${fmt(t.listedPrice)}</span></div>
+        <div class="rc-row"><span class="k">ใช้แต้มแลกส่วนลด (${t.pointsUsed} แต้ม)</span><span class="v">-${fmt(t.listedPrice-t.price)}</span></div>`:''}
         <div class="rc-row big"><span class="k">ยอดชำระทั้งหมด</span><span class="v">${fmt(t.price)}</span></div>
       </div>
       <hr class="rc-hr">
